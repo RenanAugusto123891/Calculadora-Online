@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="calcular.css">
+</head>
+<body>
+    <h1 class="online">Calculadora Online</h1>
+<main class="box"> 
+      <div class="calculadora">
+        <div class="tela"><input type="text" id="visor" placeholder="0" readonly></div>
+    
+        <div class="botoes">
+          <button class="apagar" id="limpar">AC</button>
+          <button class="operador" id="backspace">C</button>
+          <button class="operador">÷</button>
+          <button class="operador">×</button>
+    
+          <button class="numero">7</button>
+          <button class="numero">8</button>
+          <button class="numero">9</button>
+          <button class="operador">-</button>
+    
+          <button class="numero">4</button>
+          <button class="numero">5</button>
+          <button class="numero">6</button>
+          <button class="operador">+</button>
+    
+          <button class="numero">1</button>
+          <button class="numero">2</button>
+          <button class="numero">3</button>
+          <button class="igual" id="igual">=</button>
+    
+          <button class="numero zero">0</button>
+          <button class="numero">.</button>
+        </div>
+      </div>
+</main>
+
+
+<script>
+  const tela = document.querySelector("#visor")
+  const limpar = document.querySelector("#limpar")
+  const backspace = document.querySelector("#backspace")
+  const igual = document.querySelector("#igual")
+  const numero = document.querySelectorAll(".numero")
+  const operador = document.querySelectorAll(".operador")
+  
+  numero.forEach((botao) => {//O forEach() percorre todos os botões que possuem a classe .numero.
+    botao.addEventListener("click", () =>{
+      tela.value += botao.textContent;
+    })
+  })
+  operador.forEach((botao) =>{//O forEach() percorre todos os botões que possuem a classe .operador.
+    botao.addEventListener("click", () =>{
+      const simbolo = botao.textContent;
+      if(simbolo === "C"){
+        return;
+      }
+      tela.value += simbolo;
+    })
+  })
+  backspace.addEventListener("click", () => {
+    tela.value = tela.value.slice(0, -1)
+  })
+  limpar.addEventListener("click", () => {
+    tela.value = ""
+  })
+  igual.addEventListener("click", () =>{
+    const expressao = tela.value;
+    const calculo = expressao
+    .replaceAll("×", "*")//texto.replaceAll("O QUE QUERO SUBSTITUIR", "PELO QUE QUERO COLOCAR");
+    .replaceAll("÷", "/");
+     
+     try {
+    if (calculo === "") {
+      return;
+    }
+
+    const resultado = eval(calculo);//A função eval() interpreta uma expressão matemática e executa o cálculo.
+
+    if (!Number.isFinite(resultado)) {
+      tela.value = "Erro";
+      return;
+    }
+
+    tela.value = resultado;
+  } catch {//O catch serve para capturar erros que acontecem dentro do try.
+    tela.value = "Erro";
+  }
+  })
+</script>
+</body>
+</html>

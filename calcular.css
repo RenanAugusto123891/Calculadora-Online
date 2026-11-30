@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Isometra&family=Pixelify+Sans:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+body{
+    background-color: #303030;
+    margin: 0px;
+}
+.online{
+    text-align: center;
+    margin: 0px;
+    font-size: 30px;
+    padding-top: 30px;
+    font-family: "Press Start 2P", system-ui;
+    color: #7fae77;
+}
+.box{
+    display: flex;
+    justify-content: center;
+    height: 85vh;
+    align-items: center;
+}
+.calculadora{
+    width: 370px;
+    height: 490px;
+    background-color: #7fae77;
+    border: 3px solid #14241a;
+    border-radius: 5px;
+    box-shadow: 0 10px 0 #14241a;
+}
+.tela{
+    text-align: center;
+    padding-top: 20px;
+}
+#visor{
+    background-color: #5f8a5a;
+    width: 310px;
+    height: 90px;
+    outline: none;
+    font-size: 28px;
+    color: #2f4f2f;
+    font-family: "Press Start 2P", system-ui;
+    border-radius: 5px;
+    border-bottom: 8px solid #14241a;
+    border-top: 8px solid #14241a;
+    border-left: 20px solid #14241a;
+    border-right: 20px solid #14241a;
+    text-align: right
+}
+.botoes{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding-top: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-bottom: 10px;
+}
+.operador{
+    width: 70px;
+    height: 60px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 25px;
+    border-radius: 5px;
+    color: #2f4f2f;
+    border: 3px solid #14241a;
+    box-shadow: inset 0 -8px 0 #4f7a4a;
+    background-color: #9bc995;
+}
+/* O "inset" serve para a sombra ser para dentro*/
+.numero{
+    width: 70px;
+    height: 60px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 25px;
+    border-radius: 5px;
+    color: #2f4f2f;
+    border: 3px solid #14241a;
+    border: 3px solid #14241a;
+    box-shadow: inset 0 -8px 0 #4f7a4a; 
+    background-color: #9bc995;
+}
+.zero{
+    grid-column: span 2;
+    width: 158px;
+    height: 60px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 25px;
+    border-radius: 5px;
+    color: #2f4f2f;
+    background-color: #9bc995;
+}
+.igual{
+    grid-row: span 2;
+    width: 70px;
+    height: 130px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 25px;
+    border-radius: 5px;
+    color: rgb(85, 0, 0);
+    border: 3px solid rgb(85, 0, 0);
+    box-shadow: inset 0 -8px 0 rgb(150, 24, 24);
+    background-color: rgb(219, 62, 62);;
+}
+.apagar{
+    width: 70px;
+    height: 60px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 25px;
+    border-radius: 5px;
+    color: rgb(85, 0, 0);
+    border: 3px solid rgb(85, 0, 0);
+    box-shadow: inset 0 -8px 0 rgb(150, 24, 24);
+    background-color: rgb(219, 62, 62);
+}
+.numero:active,
+.operador:active{
+    box-shadow: inset 0 -3px 0 #4f7a4a;
+    transform: translateY(5px);
+}
+.apagar:active,
+.igual:active{
+    box-shadow: inset 0 -3px 0 rgb(150, 24, 24);
+    transform: translateY(5px);
+}
+::placeholder{
+    color: #2f4f2f;
+}
