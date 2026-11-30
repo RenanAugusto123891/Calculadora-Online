@@ -123,3 +123,8 @@ body{
 ::placeholder{
     color: #2f4f2f;
 }
+@media (max-width: 600px) {
+    .online {
+        display: none;
+    }
+}
